@@ -1,0 +1,13 @@
+{
+  "itemGroup.moneymod": "Example Mod Tab",
+  "block.moneymod.example_block": "Example Block",
+  "item.moneymod.example_item": "Example Item",
+
+  "moneymod.configuration.title": "MoneyMOD Configs",
+  "moneymod.configuration.section.moneymod.common.toml": "MoneyMOD Configs",
+  "moneymod.configuration.section.moneymod.common.toml.title": "MoneyMOD Configs",
+  "moneymod.configuration.items": "Item List",
+  "moneymod.configuration.logDirtBlock": "Log Dirt Block",
+  "moneymod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "moneymod.configuration.magicNumber": "Magic Number"
+}
