@@ -1,7 +1,13 @@
 {
-  "itemGroup.moneymod": "Example Mod Tab",
+  "itemGroup.moneymod": "Money Mod",
   "block.moneymod.example_block": "Example Block",
   "item.moneymod.example_item": "Example Item",
+  "item.moneymod.coin_1": "1 Coin",
+  "item.moneymod.coin_5": "5 Coin",
+  "item.moneymod.coin_10": "10 Coin",
+  "item.moneymod.coin_20": "20 Coin",
+  "item.moneymod.coin_50": "50 Coin",
+  "item.moneymod.coin_100": "100 Coin",
 
   "moneymod.configuration.title": "MoneyMOD Configs",
   "moneymod.configuration.section.moneymod.common.toml": "MoneyMOD Configs",

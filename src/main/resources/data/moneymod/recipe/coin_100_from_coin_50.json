@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "moneymod:coin_50" },
+    { "item": "moneymod:coin_50" }
+  ],
+  "result": {
+    "id": "moneymod:coin_100",
+    "count": 1
+  }
+}

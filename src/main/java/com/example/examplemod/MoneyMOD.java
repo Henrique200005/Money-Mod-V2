@@ -3,11 +3,12 @@ package com.example.examplemod;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.example.examplemod.banking.BankCommands;
+import com.example.examplemod.banking.MoneyTracking;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -50,17 +50,25 @@ public class MoneyMOD {
     // Creates a new BlockItem with the id "moneymod:example_block", combining the namespace and path
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
 
-    // Creates a new food item with the id "moneymod:example_id", nutrition 1 and saturation 2
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+    public static final DeferredItem<Item> COIN_1 = ITEMS.registerSimpleItem("coin_1", new Item.Properties());
+    public static final DeferredItem<Item> COIN_5 = ITEMS.registerSimpleItem("coin_5", new Item.Properties());
+    public static final DeferredItem<Item> COIN_10 = ITEMS.registerSimpleItem("coin_10", new Item.Properties());
+    public static final DeferredItem<Item> COIN_20 = ITEMS.registerSimpleItem("coin_20", new Item.Properties());
+    public static final DeferredItem<Item> COIN_50 = ITEMS.registerSimpleItem("coin_50", new Item.Properties());
+    public static final DeferredItem<Item> COIN_100 = ITEMS.registerSimpleItem("coin_100", new Item.Properties());
 
     // Creates a creative tab with the id "moneymod:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.moneymod")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+            .icon(() -> COIN_1.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(COIN_1.get());
+                output.accept(COIN_5.get());
+                output.accept(COIN_10.get());
+                output.accept(COIN_20.get());
+                output.accept(COIN_50.get());
+                output.accept(COIN_100.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -80,6 +88,8 @@ public class MoneyMOD {
         // Note that this is necessary if and only if we want *this* class (MoneyMOD) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(BankCommands.class);
+        NeoForge.EVENT_BUS.register(MoneyTracking.class);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
